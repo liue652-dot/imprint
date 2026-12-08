@@ -1,0 +1,753 @@
+/* style.css — HOW THIS FILE IS ORGANISED
+   1 FONTS   2 COLORS (3 toggle palettes)   3 BASE   4 SHARED (menu, footer, cursor)
+   5 PAGE 1 intro   6 PAGE 2 words   7 PAGE 3 curtain   8 PAGE 4 gallery
+   9 TRIBE PAGE   10 gallery click-to-expand card   11 INDEX PAGE */
+
+/* ======================================================================
+   1. FONTS  (put NyushuFengQi-1.003.ttf in the SAME folder as this file)
+   ====================================================================== */
+@font-face {
+  font-family: "Nyushu";
+  src: url("NyushuFengQi-1.003.ttf") format("truetype");
+}
+/* ======================================================================
+   2. COLORS  — change the hex values here
+   --c1 background | --c2 menu + footer | --c3 sound dot | --c4 regular dots | --c5 text | --hov cursor on hover
+   ====================================================================== */
+:root {
+  --c1: #6d201d;
+  --c2: #f0d8a4;
+  --c3: #6799a8;
+  --c4: #f0d8a4;
+  --c5: #ffffff;
+  --hov: #6799a8;
+  --ui: "area-normal", "Helvetica Neue", Arial, sans-serif;
+  --zh: "Cormorant", "Noto Serif SC", serif;
+}
+/* the 3 palettes behind the "Toggle Color" button */
+body[data-p="1"] {
+  --c1: #6d201d;
+  --c2: #f0d8a4;
+  --c3: #6799a8;
+  --c4: #f0d8a4;
+  --c5: #ffffff;
+  --hov: #6799a8;
+}
+body[data-p="2"] {
+  --c1: #f0d8a4;
+  --c2: #bc562c;
+  --c3: #6799a8;
+  --c4: #bc562c;
+  --c5: #6d201d;
+  --hov: #bc562c;
+}
+body[data-p="3"] {
+  --c1: #6799a8;
+  --c2: #f0d8a4;
+  --c3: #6d201d;
+  --c4: #f0d8a4;
+  --c5: #ffffff;
+  --hov: #6d201d;
+}
+/* ======================================================================
+   3. BASE
+   ====================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none;
+}
+html,
+body {
+  font-size: 9pt;
+  height: 100%;
+  background: #fff;
+  color: var(--c5);
+  font-family: var(--ui);
+  overflow: hidden;
+}
+.ny {
+  font-family: "Nyushu", serif;
+}
+.page {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.9s ease,
+    background 0.5s;
+}
+.page.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.page.under {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: none;
+}
+#curtain {
+  z-index: 2;
+}
+.red {
+  background: var(--c1);
+}
+/* ======================================================================
+   4. SHARED — menu bars, footer, next-page button, cursor
+   ====================================================================== */
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 20px;
+  font-size: 9pt;
+  color: var(--c2);
+  z-index: 5;
+  transition: opacity 0.8s;
+}
+.bar.top {
+  top: 0;
+}
+.bar.bot {
+  bottom: 0;
+}
+.bar a,
+.bar button {
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+}
+.next {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  font-size: 34px;
+  color: var(--c4);
+  background: none;
+  border: 0;
+  z-index: 6;
+}
+/* cursor */
+#cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 99;
+  pointer-events: none;
+  font-family: "Nyushu";
+  font-size: 34px;
+  color: #6d201d;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: normal;
+  transition: color 0.2s;
+}
+#cur.light {
+  color: var(--c5);
+}
+#cur.alt {
+  color: var(--hov);
+}
+#cur.alt.lt {
+  color: #6799a8;
+}
+.bar a,
+.bar button {
+  transition: color 0.25s;
+}
+.bar a:hover,
+.bar button:hover {
+  color: var(--c4);
+}
+.next {
+  color: var(--c4);
+  transition: color 0.25s;
+}
+.next:hover {
+  color: var(--c3) !important;
+}
+/* ======================================================================
+   5. PAGE 1 — INTRO
+   ====================================================================== */
+#intro {
+  background: #fff;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+#introScroll {
+  height: 500vh;
+}
+#stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+#mark {
+  font-size: 22vmin;
+  color: #6d201d;
+  line-height: 1;
+  text-rendering: geometricPrecision;
+  text-align: center;
+}
+#vid {
+  position: absolute;
+  width: 19vw;
+  aspect-ratio: 1.5;
+  background: #d9d9d9;
+  display: grid;
+  place-items: center;
+  font-size: 9pt;
+  color: #222;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+#stage.show #vid {
+  opacity: 1;
+}
+#vid video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+/* big IMPRINT that pops up while the Nüshu zooms forward (script.js fades it in/out on scroll) */
+#imprintBig {
+  position: absolute;
+  font-size: 3.2vw;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #6d201d;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+#imprintK {
+  position: absolute;
+  top: 28px;
+  right: 34px;
+  writing-mode: vertical-rl;
+  font-size: 9pt;
+  color: #6d201d;
+  opacity: 0;
+  letter-spacing: 0.2em;
+  font-family: var(--zh);
+  font-weight: 400;
+  transition: opacity 1s;
+}
+#imprintT {
+  position: absolute;
+  left: 34px;
+  bottom: 28px;
+  font-weight: 700;
+  font-size: 9pt;
+  color: #6d201d;
+  opacity: 0;
+  transition: opacity 1s;
+}
+#n1 {
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 1s,
+    color 0.25s;
+}
+#stage.show #imprintK,
+#stage.show #imprintT,
+#stage.show #n1 {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity 4s ease 1.5s,
+    color 0.25s;
+}
+#hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9pt;
+  color: #6d201d;
+  opacity: 0.6;
+}
+/* ======================================================================
+   6. PAGE 2 — WORDS
+   ====================================================================== */
+#words p {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(760px, 86vw);
+  text-align: center;
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--c5);
+}
+#words p span {
+  opacity: 0;
+  transition: opacity 1.4s;
+}
+#words p span.v {
+  opacity: 1;
+}
+/* ======================================================================
+   7. PAGE 3 — BEADED CURTAIN
+   ====================================================================== */
+#curtain {
+  background: var(--c1);
+}
+#cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#curtain .bar {
+  color: var(--c2);
+  opacity: var(--barop, 1);
+}
+#curtain .next {
+  opacity: var(--barop, 1);
+}
+#tdframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: none;
+}
+/* ======================================================================
+   8. PAGE 4 — FLOATING GALLERY
+   ====================================================================== */
+#gal {
+  background: var(--c1);
+  overflow: hidden;
+}
+.field {
+  position: absolute;
+  inset: 0;
+}
+.field.clear {
+  -webkit-mask-image: radial-gradient(
+    circle var(--r, 140px) at var(--x, -999px) var(--y, -999px),
+    #000 62%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r, 140px) at var(--x, -999px) var(--y, -999px),
+    #000 62%,
+    transparent 100%
+  );
+}
+.field.blur {
+  filter: blur(7px);
+}
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.tile i {
+  display: block;
+  width: 100%;
+}
+/* ======================================================================
+   9. TRIBE PAGE (scrolls)
+   ====================================================================== */
+#detail {
+  background: var(--c1);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#detail.focus {
+  overflow: hidden;
+}
+#dwrap {
+  position: relative;
+  width: 100%;
+  height: 200vh;
+}
+#fadeLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fadable {
+  transition: opacity 1s;
+  opacity: 1;
+}
+#detail.focus .fadable {
+  opacity: 0;
+}
+#detail.focus #fadeLayer .dot {
+  pointer-events: none;
+}
+.dbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46px;
+  z-index: 5;
+  font-size: 9pt;
+  color: var(--c2);
+  background: linear-gradient(var(--c1), transparent);
+}
+.dbar > * {
+  position: absolute;
+  top: 14px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.dbar a:hover {
+  color: var(--c4);
+}
+#detail .bar.bot {
+  position: fixed;
+  background: linear-gradient(transparent, var(--c1));
+}
+.ph {
+  position: absolute;
+  background: #d9c4c3;
+  overflow: hidden;
+}
+.ph > img,
+.ph > video,
+.slot > img,
+.slot > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lo {
+  opacity: 0;
+  transition: opacity 1.3s ease;
+}
+.lo.on {
+  opacity: 1;
+}
+.pv {
+  opacity: 0;
+  transform: scale(1.3); /* hover previews show a little bigger */
+  transition: opacity 0.45s;
+}
+.pv.on {
+  opacity: 1;
+}
+.t {
+  position: absolute;
+  font-size: 9pt;
+  line-height: 1.45;
+  color: var(--c5);
+}
+.dot {
+  position: absolute;
+  width: max(8px, 1.1vw);
+  height: max(8px, 1.1vw);
+  border-radius: 50%;
+  background: var(--c4);
+  pointer-events: auto;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+}
+#big {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 45.5vh;
+  transform: translate(-50%, -50%);
+  font-size: min(26vw, 46vh);
+  line-height: 1;
+  color: var(--c5);
+  transition:
+    color 0.4s,
+    transform 1.2s,
+    filter 1s;
+  z-index: 3;
+  background: none;
+  border: 0;
+  font-family: "Nyushu";
+}
+#big.play {
+  color: var(--c3);
+  filter: blur(7px);
+}
+.sdot.play {
+  background: var(--c5);
+}
+.sdot::after {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+}
+#detail.focus #big {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+#wave {
+  position: absolute;
+  left: 0;
+  top: 45.5vh;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 220px;
+  opacity: 0;
+  transition: opacity 1s;
+  z-index: 4;
+  pointer-events: none;
+}
+#detail.focus #wave {
+  opacity: 1;
+}
+.sdot {
+  border: 0;
+  padding: 0;
+  z-index: 5;
+  transition: background 0.4s;
+  position: absolute;
+  left: 50%;
+  top: 69vh;
+  width: max(8px, 1.1vw);
+  height: max(8px, 1.1vw);
+  border-radius: 50%;
+  background: var(--c3);
+  transform: translateX(-50%);
+}
+#stopHint {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  font-size: 9pt;
+  color: var(--c2);
+  opacity: 0;
+  transition: opacity 1s;
+  text-align: center;
+  z-index: 6;
+}
+
+/* ======================================================================
+   10. GALLERY — clicked image expands to the middle
+   ====================================================================== */
+#fcard {
+  position: fixed;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
+    top 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
+    width 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
+    height 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity 0.4s;
+}
+#fcard.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+#fcard .fmedia {
+  position: absolute;
+  inset: 0;
+  background: #d9c4c3;
+  overflow: hidden;
+}
+#fcard span {
+  position: absolute;
+  font-size: 9pt;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.6s 0.6s;
+}
+#fcard.show span {
+  opacity: 1;
+}
+#fcard .fk {
+  top: 14px;
+  right: 12px;
+  writing-mode: vertical-rl;
+  color: #fff;
+  font-family: var(--zh);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+#fcard .fa {
+  left: 0;
+  bottom: calc(100% + 8px);
+  color: var(--c5);
+}
+#fcard .fn {
+  right: 0;
+  top: calc(100% + 8px);
+  color: var(--c5);
+}
+
+/* ======================================================================
+   11. INDEX PAGE
+   ====================================================================== */
+#idx {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6vh;
+  bottom: 6vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#idx .row {
+  position: relative;
+  height: 1.5em;
+}
+#idx .ac {
+  position: absolute;
+  left: 8%;
+  top: 0;
+  color: var(--c5);
+  white-space: nowrap;
+  z-index: 2;
+}
+#idx .x {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  color: var(--c5);
+  white-space: nowrap;
+}
+#idx .ln {
+  left: 20%;
+  right: 10%;
+  top: 62%;
+  height: 1px;
+  background: var(--c3);
+  z-index: 3;
+}
+#idx .tr {
+  left: 22%;
+}
+#idx .pp {
+  left: 34%;
+}
+#idx .lg {
+  left: 46%;
+}
+#idx .bx {
+  top: 50%;
+  transform: translateY(-50%);
+  height: 5.2vh;
+  background: #d9c4c3;
+  overflow: hidden;
+}
+#idx .ac:hover ~ .x {
+  opacity: 1;
+}
+/* ======================================================================
+   12. NÜSHU PAGE — the essay, one long scroll
+   ====================================================================== */
+.bar .nav {
+  display: flex;
+  gap: 30px;
+}
+#nushu {
+  background: var(--c1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c2) transparent;
+}
+#nushu .bar {
+  position: fixed;
+}
+#nushu .bar.top {
+  background: linear-gradient(var(--c1) 55%, transparent);
+}
+#nushu .bar.bot {
+  background: linear-gradient(transparent, var(--c1) 70%);
+}
+#nsTitle,
+#nsAuthor {
+  position: fixed;
+  top: 72px;
+  z-index: 6;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--c5);
+}
+#nsTitle {
+  left: 10.4%;
+  width: 14%;
+  font-weight: 700;
+}
+#nsAuthor {
+  left: 30.4%;
+}
+#nsText {
+  margin-left: 40.6%;
+  width: 38.6%;
+  padding: 72px 0 22vh;
+  text-wrap: pretty;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--c5);
+}
+#nsText p {
+  margin: 0 0 1.5em;
+}
+#nsText .verse,
+#nsText .quote {
+  margin: 1.5em 0 1.5em 2.5em;
+}
+#nsText h3 {
+  font-size: inherit;
+  font-weight: 700;
+  margin: 2.2em 0 0.9em;
+}
+#nsText .credits {
+  margin-top: 3em;
+  font-style: normal;
+  opacity: 0.75;
+}
+
+/* shown inside a photo/video box when its file can't be loaded (see DEBUG_MEDIA in script.js) */
+.mediaerr {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  font-size: 9pt;
+  font-style: normal;
+  line-height: 1.3;
+  color: #6d201d;
+  word-break: break-all;
+}
+
+/* the large block can be hovered (for video sound) even though its layer ignores the mouse */
+#i1 {
+  pointer-events: auto;
+}
+#detail.focus #fadeLayer #i1 {
+  pointer-events: none;
+}

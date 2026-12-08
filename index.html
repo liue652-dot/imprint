@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Imprint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Noto+Serif+SC:wght@200..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://use.typekit.net/die8dnc.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <!-- index.html: one <section class="page"> per page. All switching is done by script.js (go("pageId")). -->
+<body data-p="1">
+    <div id="cur" class="ny">&#x1B1A0;</div>
+
+    <!-- ===== PAGE 1: INTRO (scroll to zoom; video; Imprint) ===== -->
+    <section id="intro" class="page on">
+      <div id="introScroll">
+        <div id="stage">
+          <div id="mark" class="ny">&#x1B1A0;&#x1B1B0;</div>
+          <div id="imprintBig">Imprint</div>
+          <div id="vid"><span id="vidLabel">video</span></div>
+          <div id="imprintK">印痕</div>
+          <div id="imprintT">Imprint</div>
+          <div id="hint">scroll</div>
+          <button class="next ny" id="n1" style="color: #6d201d" aria-label="next">&#x1B1A0;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE 2: WORDS ===== -->
+    <section id="words" class="page red">
+      <div class="bar top"><a data-go="intro">Imprint</a><a data-go="gal">Tribe</a></div>
+      <p id="wp"></p>
+      <div class="bar bot"><button id="tg1">Toggle Color</button><span></span></div>
+      <button class="next ny" data-go="curtain">&#x1B1A0;</button>
+    </section>
+
+    <!-- ===== PAGE 3: BEADED CURTAIN (swap for a TouchDesigner stream if you like) ===== -->
+    <section id="curtain" class="page">
+      <canvas id="cv"></canvas>
+      <iframe id="tdframe" title="TouchDesigner"></iframe>
+      <div class="bar top"><a data-go="intro">Imprint</a><a data-go="gal">Tribe</a></div>
+      <div class="bar bot"><button class="tg">Toggle Color</button><span></span></div>
+      <button class="next ny" data-go="gal">&#x1B1A0;</button>
+    </section>
+
+    <!-- ===== PAGE 4: FLOATING GALLERY (+ the expanded image card) ===== -->
+    <section id="gal" class="page red">
+      <div class="field blur" id="fb"></div>
+      <div class="field clear" id="fc"></div>
+      <div class="bar top"><a data-go="intro">Imprint</a><span class="nav"><a data-go="nushu">Nüshu</a><a data-go="index">Index</a></span></div>
+      <div id="fcard">
+        <div class="fmedia slot" id="fcMedia"></div>
+        <span class="fk" id="fcZh"></span
+        ><span class="fa" id="fcArea"></span><span class="fn" id="fcName"></span>
+      </div>
+      <div class="bar bot"><button class="tg">Toggle Color</button><span>drag to explore</span></div>
+    </section>
+
+    <!-- ===== INDEX PAGE (rows are built by script.js) ===== -->
+    <section id="index" class="page red">
+      <div class="bar top"><a data-go="intro">Imprint</a><span class="nav"><a data-go="nushu">Nüshu</a><a data-go="index">Index</a></span></div>
+      <div id="idx"></div>
+      <div class="bar bot"><button class="tg">Toggle Color</button><span></span></div>
+    </section>
+
+    <!-- ===== NÜSHU PAGE (the whole essay, one long scroll) ===== -->
+    <section id="nushu" class="page red">
+      <div class="bar top"><a data-go="intro">Imprint</a><span class="nav"><a data-go="nushu">Nüshu</a><a data-go="index">Index</a></span></div>
+      <div id="nsTitle">Practice and Cultural Politics of “Women’s Script”.<br /><br />Nüshu as an endangered heritage in contemporary China</div>
+      <div id="nsAuthor">Fei-Wen Liu</div>
+      <article id="nsText">
+          <p class="verse">Sitting alone in an empty room, I’m thinking of nothing,<br>
+            But writing a piece to lament my misery.<br>
+            I was born a female of withered fate,<br>
+            Who had no father to take care of me from the age of three ...<br>
+            When I turned twenty,<br>
+            It was my two brothers who presided over my marriage.<br>
+            Five or six years after I married,<br>
+            I had borne neither a daughter nor a son, a constant worry.<br>
+            My parents-in-law worked out bringing in a second woman.<br>
+            Having her company to rely on, I was happy...<br>
+            For four years, our lives went well ...<br>
+            But someone must have said something to change her<br>
+            And she ran away,<br>
+            Which made us, husband and wife, dismayed.</p>
+          <p>In 1982 a piece of blue cloth on which was written an unknown script was found in a rural community in Jiangyong County of Hunan Province in southern China. Could this be an ancient ethnic minority’s writing system? Considering that Jiangyong has been a borderland where Han Chinese and Yao ethnic people had lived for more than a millennium, this was a real possibility. But further investigation revealed that this is the world’s only “women’s script,” called nüshu (women’s writing), a script that men could not read. The writing on the blue cloth relates a Jiangyong peasant woman’s life story, as shown in the excerpt above. With the escape of the concubine who had been brought in to produce an heir, this woman named He Xijing ended up a childless widow in her late thirties. She laments this in her nüshu text: “Others who have a lowly fate can still find some outlet. But I have nothing, inside or out”. The discovery of nüshu opened a new window onto women’s lifeworlds, especially the experiences of peasant women. In China, writing history has long been the exclusive preserve of men. In this male-controlled historiography, women often go unmentioned, whether as subjects to be recorded or subjects who write. In the histories, women were documented only when they demonstrated exceptional moral achievements, such as a heroic act of martyrdom or the virtue of being a chaste widow for decades (Carlitz, “Social Uses”; “Shrines”; Liu, “Confrontation”). Needless to say, women only rarely took on the role of the writing subject, partly because in androcentric China the women’s “inner quarter,” which included their writing, was deemed inappropriate for the public gaze, and partly because women had only limited access to literacy education. Jiangyong women’s invention of nüshu, however, enabled them to establish their own historiography and document a history of their own, from their own perspectives. What is recorded in nüshu is not confined to women’s moral pursuits but more broadly reveals women’s “self-reflective metacommentaries” (Seremetakis 2) on society and their personal feelings, in particular their lamentations about life’s hardships, called su kelian (lamenting one’s miseries), as is plain from the verse cited above. Nüshu fills in the blanks in Chinese history regarding women’s perceptions and lived experience in rural settings, and how they adjusted to changes in their social milieu.</p>
+          <p>Given its distinctive gender positionality, in both historiographical and epistemological senses, nüshu soon attracted scholars at home and abroad who were eager to explore its social and cultural implications. The task of exploration, however, was challenging, mainly because nüshu as a local practice had largely faded away. When it was discovered in the early 1980s, only two women still able to compose in the tradition had been identified. They were Gao Yinxian (1902–90; hereafter Gao) and Yi Nianhua (1907–91; hereafter Nianhua). With a sense of urgency about salvaging this endangered heritage, scholars made great efforts to collect nüshu texts, and within ten years three major anthologies comprising more than 500 pieces had been published (i.e., Gong, Nüshu; Xie; Zhao, Anthology; see also Zhao, Compilation). In the 1990s a few more nüshu writers were located – the most important being Yang Huanyi (1909–2004), He Yanxin (b. 1939), and He Jinghua (b. 1939) – whose identification made further nüshu research possible.</p>
+          <p>In contrast to scholars’ endeavors and enthusiasm, the Jiangyong local authorities paid little attention to this disappearing cultural heritage. As one local cadre, Yang Renli recalled: “We thought the scholars could do a better job than we cadres, so we didn’t make much effort to collect or preserve nüshu materials.” Back then, local resources were devoted largely to improving the region’s economy and developing Jiangyong into a Yao autonomous county. It was twenty years after nüshu became an academic hit that the Jiangyong government first took account of nüshu. To promote it as a UNESCO intangible cultural heritage, two measures were implemented: first was the establishment of a nüshu museum in 2002, and second, the official qualification of “nüshu transmitters” (nüshu chuanren) was institutionalized in 2003.</p>
+          <p>Scholarly investigations and governmental involvement have shaped nüshu’s cultural politics, and both have exerted great influence on how nüshu is represented and even practiced in contemporary society.</p>
+          <h3>Linguistic characteristics and social settings</h3>
+          <p>Based on fieldwork conducted since 1992, this article traces the trajectory of nüshu’s development in changing rural China, in particular its evolving function and social meanings. Nüshu in the past gave women a vehicle by which to recount and release their perturbations and transformed their vulnerable being into a resilient and strengthened becoming; it brought them self-worth, preserved their dignity, and won for them social respect (Liu, “From Being”). This power to transform, however, has become a liability now that nüshu is an academic property and writing nüshu has become a government-supervised profession. All this calls for a rethinking of where nüshu, a rural women’s endangered expressive tradition, might be heading.</p>
+          <p>In the following analysis, after briefly introducing the Jiangyong cultural context wherein nüshu was nurtured for its utility in local society, I will describe its practice by three women born between 1900 and 1970: Bamboo (c.1910–72), a typical Jiangyong peasant woman; Nianhua, one of the two major informants that nüshu scholars counted on when “women’s script” was first identified; and Meiyue (b. 1963), the granddaughter of the first nüshu informant Gao and representative of the younger generations of the officially approved nüshu transmitters. These three women’s stories demonstrate different aspects of nüshu: how it functioned as a communication platform and social forum in the traditional setting, how nüshu’s becoming a scholarly subject has affected its practitioners’ autonomy and control of the pieces they write, and how nüshu’s emotionally charged character, i.e., its capacity for su kelian, exerts a psychological effect on the practitioner who writes not for the sake of lamenting her own misery but to fulfill her obligation as an officially appointed transmitter.</p>
+          <p>Before moving on, allow me to clarify that Bamboo – the woman I use to lend insight into how nüshu functioned in traditional Jiangyong – was not a nüshu literate herself. She is, nonetheless, included here for methodological and ethnographical reasons. Methodologically, if she had been able to read or write nüshu, she would have been subject to interviews or pulled into research projects, which would make it difficult for me to discern the effects of academic influence from nüshu’s “original” social effects. Despite her nüshu illiteracy, Bamboo is without doubt an invaluable source of inspiration, thanks to her knowledge of Jiangyong women’s singing tradition, called nüge (women’s song) – a tradition that was largely interchangeable with nüshu in the sense that the written nüshu must be performed by singing. The shared sung character of written nüshu and oral nüge means that women unversed in the “women’s script” could still get access to its texts by listening and participant observation. As many elderly women in Jiangyong reported to me, almost every woman born prior to China’s 1949 Liberation could sing the nüshu songs. Some had even participated in producing nüshu texts, even if they did not personally commit their stories to paper. A Jiangyong woman named Tang Baozhen is perhaps the best example of this. Tang herself never learned the nüshu script, but she could “read” nüshu letters written by her sworn sister Hu Cizhu (c.1905–76; hereafter Cizhu) with the help of another sworn sister, Gao. Gao had also transcribed Tang’s biographical lament into nüshu (see Liu, Gendered Words ch. 3). Like Tang, Bamboo had composed self-laments in the nüge form. Her experiences illuminate how women could find relief from their misery by composing nüshu/nüge, and by their performance receive sympathy and moral support from the local community. And this provides an intertextual reference to how scholarly investigation and official administration insert themselves into the practice of nüshu in contemporary society.</p>
+          <p>Jiangyong, located in Hunan’s borderland with Guangdong Province and Guangxi Autonomous Region, is populated with Han and Yao Chinese. While the Yao people lived in the mountains and in lower Jiangyong, the Han Chinese, together with the sinicized Yao groups, settled in upper Jiangyong. Upper Jiangyong, is where nüshu circulated and is the geographic locus of this research.</p>
+          <p>Before the communist takeover in 1949, the upper Jiangyong was characterized by the Confucian androcentric practices of patrilineality and a village-based agrarian economy, with women defined by the ideology of sancong (thrice-following) – that is, female status was derived from relationships with one’s father, husband, and sons. Subject to strict gender-based labor divisions, women were viewed as “inner personae” whose duties focused on household chores and needlework rather than fieldwork, especially once footbinding became widespread. Unmarried women were referred to as “upstairs girls,” since they spent most of their time in groups doing embroidery and weaving in second-story rooms. These upstairs gatherings also provided occasions for them to learn singing and “women’s script.”</p>
+          <p>The significance of singing while doing needlework was picked up by local scholar-gentry elites. As described in one local gazetteer, “By singing, they rid themselves of physical fatigue and maintain high spirits” (Yongming Gazetteer 3: 8b–10b). In contrast, and interestingly enough, the existence of a “women’s script” remained completely obscure. The fact is, not a single historical document on Jiangyong makes any mention of nüshu.</p>
+          <p>Due to the lack of historical records, it is still a mystery when, why, and by whom the nüshu script was created. But according to local legend, nüshu was started by a Jiangyong girl named Yuxiu. At age eighteen she was sent to the Imperial Palace as a concubine of an emperor of the Song dynasty in the twelfth century, not because of her beauty but because of her literary talent. In the palace, failing to win the emperor’s favor, she is said to have created the nüshu script to record the dialect of her hometown, and with which she wrote a letter to her family expressing her loneliness and distress:</p>
+          <p class="verse">I have been in the Palace these seven years;<br>
+            Yet only three nights did I accompany his majesty.<br>
+            Other than that, I do nothing.<br>
+            In the Palace, my mind has never been settled.<br>
+            I would rather stay in my embroidering chamber,<br>
+            Where I could see my family every day …<br>
+            You may say that the house at home is as cold as snow,<br>
+            But the Palace is ten times colder.</p>
+          <p>In great despair, Yuxiu grieved, “When will this life be over? When will such distress end?”</p>
+          <p>This legend perfectly captures the key generic effect of nüshu: expressing lamentation. But like many folktales, this story cannot be confirmed since no documents have been found to verify it. The earliest historical account of nüshu found so far was written in 1931; in it, nüshu was described as “fly-head-like tiny script that no man can read” (Zeng 99). Reconstructing the origin of this tradition has been made even more difficult by the local custom of burning nüshu texts upon their owners’ deaths, or burying them with the deceased. On the basis of my fieldwork, I can only trace the use of nüshu back 150–200 years – many of the elderly women I spoke with recalled nüshu’s popularity among their grandmothers’ and great-grandmothers’ generations. The last traditionally nurtured nüshu practitioner, He Yanxin, reported that her grandmother Yang Canxian (hereafter Canxian), who was born about 1875, was quite famous for her nüshu expertise in those days. From this, we can imagine that it should have already been popular in the mid-1850s or even earlier.</p>
+          <p>Traditionally, learning nüshu started with singing or chanting nüshu/nüge stories before practicing the written script. Unlike standard Chinese hanzi, which is ideographic in nature, the nüshu script is pegged principally to sound. Words that sound the same can be written the same way. For instance, in Yuxiu’s nüshu letter discussed above, the words “Palace” (gong), “amid” (zhong), and “end” (zhong) are all written as 中 , for they are all pronounced the same in the local dialect. This phonetic nature makes nüshu much easier to master for native dialect speakers. According to Orie Endō’s survey, the grasp of about 400 graphs will suffice for expression.</p>
+          <p>The nüshu and nüge traditions began to fade as a result of social changes brought about by the Communist Liberation of 1949. On the one hand, the introduction of formal female education replaced the social function of nüshu – after all, official hanzi is not dialect- or gender-circumscribed and therefore can do a better job at communication nationally. On the other hand, the collectivization of production practiced from the mid-1950s to the early 1980s, which required women to work in the fields and outside the home, deprived them of the free time in which they had been able to learn nüshu and nüge in the upstairs chamber. Nowadays, only women over sixty years of age have knowledge of traditional nüge and only a very few know how to write and compose nüshu. Among them, He Yanxin, who learned nüshu from her grandma Canxian, is the most prolific (see Endō; Kuo; Liu, Gendered Words).</p>
+          <p>The nüshu and nüge collected so far include various types. Before marriage, young girls wrote nüshu letters to ritually form sworn-sisterhood pacts (Chiang, We Two; Liu, “Literacy”; Silber, “From Daughter”). Brides performed nüge laments at their weddings, and their peers or female relatives prepared and presented them with bridal nüshu literature called sanzhaoshu (third-day book), which would be performed in the grooms’ villages (Liu, “Literacy”; “Text”; Zhao, “From Sanzhaoshu”). Married women relied on nüshu and nüge as sources of strength over the course of their difficult lives. Mothers wrote nüshu prayers to local female deities in supplication for bearing sons, and widows composed biographical laments to assuage their frustrations (Liu, “Confrontation”; “Biographical Writing”). Some women may also have composed narratives as commentary on extraordinary events they witnessed, such as women courageously saving men’s lives, or stories of notorious extramarital affairs (Liu, “From Being”; “Elaborating”). In addition to creating original compositions, nüshu was also used to transcribe favorite ballads originally written in the standard Chinese (Idema, “Changben Texts”; Heroines; Liu, “Righteousness”; “Narrative”; McLaren). Written in seven-syllable lines, these long ballads (the so-called changben, “sung book”) were challenging to memorize and recite. Nüshu as a writing tool enabled women to record the ballads verbatim so they could enjoy the stories whenever they wished. These different types of nüshu – sisterhood correspondence, sanzhaoshu for weddings, worship verses, and long ballads – used the script as a memory aid, in ritual presentations, or for crossing social, sacred, and spatial boundaries. The biographical laments and story narratives, however, could be either written or orally composed. Bamboo, whom I discuss in the following section, composed her self-laments in the form.</p>
+          <p>Born in the early twentieth century, Bamboo was a typical Chinese peasant woman: bound feet, illiterate, and promised in childhood in an arranged extra-village marriage. She married at age fifteen. On the wedding day, she was taken to her new home not by the groom but by his family – the local custom mandated that the groom had to stay at home and wait for the bride’s arrival. But when Bamboo arrived, she saw no groom; he had just been taken away to enlist in the army. Conscription was not uncommon in the first half of the twentieth century when China struggled to survive a series of conflicts, including civil war and foreign invasions. One nüge that describes how people suffered from conscription during the Sino-Japanese War (1937–45) grew so popular, even men could sing it:</p>
+          <p class="verse">I sit alone in my room thinking of nothing<br>
+            But how the world suffers.<br>
+            In China we have Chiang Kaishek,<br>
+            Who fights the Japanese without mercy.<br>
+            The Japanese devils have big plans.<br>
+            They ride in airplanes, flying all over the sky.<br>
+            These planes are really something;<br>
+            They bomb the provinces, prefectures, counties.<br>
+            The superiors thus send out the order<br>
+            That every county and township must carry out conscription.<br>
+            They recruit new soldiers,<br>
+            Who turn into veterans three years later.<br>
+            The young men of 25 or 26 are the best qualified;<br>
+            Those 33 years old are also conscripted.<br>
+            Those who fit the qualifications are all taken away,<br>
+            Making the civilians uneasy …<br>
+            From 18 to 45 years old,<br>
+            How many are left at home?</p>
+          <p>Faced with her husband’s conscription, Bamboo had no power to resist but could only accept the situation. Without ever meeting her husband, she lived as a quasi-widow in her affinal village. Five years later both of her in-laws passed away. With no one to count on there, Bamboo decided to return to her natal home for refuge. But on her way home her sedan chair was “intercepted” by three brothers from a neighboring village called Zixitang. These brothers, knowing of Bamboo’s plan beforehand, had waited by the road to grab her. In Jiangyong such abductions were not unusual, for a widow outside her affinal and natal domains was like an untitled object, seen as available to be claimed or possessed. Bamboo became the wife of one of her abductors and bore a son with him. She spent the remainder of her life in Zixitang.</p>
+          <p>When I first visited Jiangyong in 1992, Bamboo had been dead for many years, so I did not meet her in person. I learned about her from a schoolteacher named Juan. Juan knew Bamboo’s story because she had composed her lived experience into songs and sang them. Juan recalled:</p>
+          <p>It was probably during the early Cultural Revolution (1966–76). In the early evening when the peasants were finished with their farm work or after super, they sat around the village pavilion to chat and relax. On such occasions, some elderly women would be asked to sing nüshu or nüge. Bamboo was one of those versed singers.</p>
+          <p>As Juan described her: She could sing for hours, even the whole night … She sang and paused if explanation was needed before moving on … Her audiences varied, young and old, male and female. Bamboo would sing popular nüge; she would also sing her self-laments, songs describing how she was harassed during her quasi-widowed years, how she was badly treated by her daughter-in-law when she got sick, how her son changed his heart after marriage, etc. … Bamboo was very nice looking and dressed herself well, always neat and clean, so you can imagine that some men must have tried to take advantage when she lived alone in her first husband’s village there were so many stories.</p>
+          <p>At that time Juan was only a child, too young to remember verbatim what Bamboo had sung, but she got a rough idea of what had happened. She added, “Bamboo shed tears while singing her own stories, and the audience would weep along her.”</p>
+          <p>Her having composed a nüge to “accuse” her daughter-in-law certainly made the protagonist unhappy, so Bamboo never sang it in front of her. “But if it was about her son, that was fine, for he never minded what she sang. After all, singing was women’s stuff, and men were in no position to interfere,” said Juan.</p>
+          <p>For Bamboo, nüge not only allowed her to articulate what she had suffered and what she had to complain about – a quasi-widowed life, a marriage to her kidnapper, a malicious daughter-in-law, and an unfilial son – it served also as a medium through which she, a woman abducted from elsewhere, could be known to other villagers. Even a young girl like Juan was able to understand something about Bamboo from her self-laments and developed a sympathetic tie with her. So strong was the impression she left that some twenty years later Juan would share her memories of that long-suffering woman with an anthropologist. Bamboo’s case demonstrates that in traditional rural Jiangyong nüge was not only a vehicle for discharging personal misery but also a social field whereby one built connections with the community – a function that could be extended to nüshu thanks to their shared sung character. But once scholars and officials stepped into the women’s community, nüshu would become a liability for its writers, as we’ll see in the cases of Nianhua and Meiyue.</p>
+          <h3>Nianhua: scholarly inspiration and intervention</h3>
+          <p>Nianhua was born in 1907 in Tangxia Village. She lost her father at age four and then followed her twenty-eight-year-old widowed mother to live in her mother’s natal home in Baishui Village, where she learned the official hanzi, referred to as “men’s script” by local women. At age fourteen, Nianhua moved back to her father’s, where she learned “women’s script” from her shu’niang (father’s younger brother’s wife). In the 1960s, she became a sworn sister with Cizhu of Getang Village and they exchanged nüshu letters (Silber, “Nüshu”). She wrote more pieces in the 1980s when she became the nüshu scholars’ major informant. Some local women also approached Nianhua, asking her to compose biographical nüshu on their behalf after learning about the presence of this nüshu scribe from local TV broadcasts. Requests for composing nüshu were not uncommon in traditional Jiangyong, especially on the occasion of a wedding when a sanzhaoshu was needed. Canxian, for example, wrote many sanzhaoshu on request. As He Yanxin describes in the nüshu she wrote in memory of her grandma Canxian: “People from all over came to present invitations / Because of [her] good reputation for doing needlework and writing nüshu” (Liu, Gendered Words 126).</p>
+          <p>Of nearly seventy biographical nüshu collected by scholars so far, about twenty pieces were written by Nianhua. She explained: “Only the stories of women who asked for them were written” – these requests usually came with a payment of four eggs and four RMB dollars (Silber, “Nüshu” 147). Whether the subject came to Nianhua with the stories fully versified in her mind or simply recounted her story, leaving Nianhua to do the versifying, is difficult to determine. But according to He Yanxin, those who came to her grandma for sanzhaoshu provided only basic information and her grandma then “composed the [provided] facts into a sensible narrative” (Liu, Gendered Words).</p>
+          <p>In addition to writing on behalf of others, Nianhua had also composed a 3,000-word nüshu biography for herself in about 1988. It begins with the stock phrases often seen in narrative ballads: “I will not sing of former kings or the latter Han / I will sing only of the woman called Nianhua surnamed Yi”. Then she introduces her mother and father:</p>
+          <p class="verse">My mother was named He Guangci;<br>
+            My father, called Yi Xijun, died at age 27,<br>
+            Leaving my mother to inhabit an empty room …<br>
+            Since my mother was widowed at a young age,<br>
+            My maternal grandparents grew worried,<br>
+            They sent my junior uncle to bring her home.<br>
+            We three – mother and two daughters – spent most of our time with my uncles.</p>
+          <p>When Nianhua grew up, she moved back to her father’s village. Three years later, at age seventeen, she was married to a man in Tongkou Village, where she was faced with a harsh mother-in-law:</p>
+          <p class="verse">Three and four years [after I married],<br>
+            I gave birth to a daughter.<br>
+            One day when my husband went to the academy,<br>
+            Mother accused me of doing something I didn’t: She accused me of cooking eggs for myself on the sly.<br>
+            Which god could prove my innocence? …<br>
+            I had been serving my parents with all my heart;<br>
+            How could I possibly do such a thing?<br>
+            But that day my mother-in-law demanded I kneel down;<br>
+            She spat curses at me.<br>
+            I was sleepless for several nights, crying throughout …<br>
+            I thought of ending my life but then the truth couldn’t be made clear.<br>
+            What could I do?<br>
+            I could only await my husband’s homecoming and explain it all to him.</p>
+          <p>When Nianhua’s only son died, her mother-in-law showed no mercy but again condemned Nianhua for this misfortune:</p>
+          <p class="verse">When my boy was three years old,<br>
+            He was afflicted with a mouth infection, I was worried sick.<br>
+            We spent hundreds of dollars to treat his illness,<br>
+            But in vain, both my child and the money, gone.<br>
+            And then I was reminded how vicious my mother-in-law was.<br>
+            She spat curses at me,<br>
+            Cursing me for being no good,<br>
+            That was why my son died at age three.</p>
+          <p>Even worse, a year after her son died, when her second daughter was a year old, she lost her husband. Like her mother, Nianhua had become a widow in her late twenties with two young daughters to raise. But unlike her mother, Nianhua had no brothers to count on and therefore no natal home to support her. She had to face life’s ordeals all by herself. During the Japanese invasion of Jiangyong in 1944, for example, she wrote:</p>
+          <p class="verse">I took my daughters to flee the Japanese; …<br>
+            But I had no husband to build us a shelter.<br>
+            Other male kin and villagers took pity on us;<br>
+            They invited us to take refuge in their places …<br>
+            Living in the mountains for several months,<br>
+            We suffered from cold and frost, like the plum covered with snow.</p>
+          <p>A few years later came the Communist Liberation, which meant that many traditional practices were also “liberated.” To plan for her future, Nianhua decided to marry in a son-in-law for her second daughter, an option that had just become available after Liberation. But the second daughter had a different idea. Probably because matrilocal marriage was not widely accepted at the time – and the idea of not marrying out made the second daughter feel demeaned and ashamed – she insisted on moving to her husband’s place:</p>
+          <p class="verse">Who knew that my younger daughter had a malicious heart …<br>
+            She did not wish to stay home to serve her mother.<br>
+            She let her mother stay alone, like a solitary bird,<br>
+            Let her mother lead a life as cold as frost on snow.</p>
+          <p>The unpleasant interactions with her second daughter forced Nianhua to remarry in her fifties, after she had preserved her widowhood for more than two decades. The second marriage, however, did not survive into a second year. Her stepsons could not accept the death of their father and blamed Nianhua for bringing bad luck on the family. Unable to bear such criticism, Nianhua remarried once again, a marriage that fortunately lasted for twenty years or so.</p>
+          <p>It was in the 1980s when Nianhua was widowed for the third time. At that time she had already been identified as a nüshu writer. Coveting the profits associated with Nianhua’s nüshu status, her second daughter, the one who abandoned her in the 1950s, brought her back to Tongkou Village. But soon her daughter and son-in-law began to complain. They expelled Nianhua from their family:</p>
+          <p class="verse">They wished I would just hang myself or throw myself in the river …<br>
+            She and her children also discussed to throw me out.<br>
+            She scolded that I had returned home just to enjoy a fun life,<br>
+            That I should know what kind of person I was.<br>
+            In conclusion, Nianhua cried out for help: I’m like a bird in a cage,<br>
+            A bird with wings but no feathers – how can I fly? …<br>
+            I wish to go to the hospital to see a doctor,<br>
+            But my daughter refuses to give me any money …,<br>
+            I can only go to the periodic market to seek help from a friend,<br>
+            To borrow enough money to get some shots …<br>
+            Now my own daughter has thrown me out,<br>
+            What place can I call home?</p>
+          <p>The second daughter not only refused to take care of Nianhua but also would not allow Nianhua to visit her eldest daughter. Nianhua indeed led a very difficult life. “She dwelt in a house that was small and dirty” and “suffered from asthma,” nüshu scholar Gong Zhebing wrote (Women’s Script 214). Fortunately, the academic interest in nüshu was timely and partially relieved her destitution. Many scholars visited Nianhua and asked her for nüshu pieces. To better support herself, “When she wrote nüshu, she would use carbon paper to make extra copies, and sold those for twenty bucks a piece,” nüshu scholar Zhao Liming recalled. In one nüshu written in 1990, Nianhua also made this clear: “If you don’t deem my writing useless, I’ll write the nüshu you ask for. In my mind, each piece is worth 20 dollars, and I won’t sell it for less” Nüshu gave Nianhua not only emotional relief but also a means of economic survival.</p>
+          <p>But note, of the dozens of nüshu she wrote, there was one she never sold – that is, her own nüshu biography. On the one hand, she expanded and edited this work from time to time, and on the other, she was concerned with possible “side effects” if her biographical nüshu were published. As Cathy Silber (“Nüshu” 160–61), who worked with Nianhua for several months during 1988–89, reported, Nianhua would not lend this nüshu to her because “She was afraid I would publish it in the newspaper and her daughter would see it and punish her for it.”</p>
+          <p>Scholarly investigation of nüshu enabled Nianhua to earn a living in her aging years after she had been abandoned by her daughter; it also inspired her to write many nüshu on behalf of other Jiangyong women, helping them to vent their frustration over the misery in their lives. As author, she might have found relief from writing nüshu but, ironically, she might also have been victimized, since the publication of these pieces in scholarly research deprived her of control over the nüshu she authored. She had no way to limit their readership or respond to the reception of her work, a situation quite different from Bamboo’s.</p>
+          <h3>Meiyue: a nüshu transmitter’s emotional burden</h3>
+          <p>Besides Nianhua, Gao was the other major informant of the 1980s, and Meiyue was Gao’s granddaughter. In 2003, with the nüshu knowledge learned from her grandmother, Meiyue was appointed a “nüshu transmitter” by the Jiangyong Propaganda Office, the local authority in charge of promoting nüshu as a UNESCO intangible cultural heritage since the early 2000s.</p>
+          <p>Although born after Liberation when many traditions were considered “feudal poisons” and targeted for eradication, Meiyue still had an opportunity to learn women’s “traditional” script thanks to her grandma Gao’s nüshu practice. Gao had been sworn into a sisterhood composed of seven members – they called themselves “the Seven Sisters.” On occasions when these seven sisters gathered, they would sing nüshu songs to entertain themselves. And if one of them encountered some difficulty, they would compose a nüshu piece to console her and pay her a visit. The nüshu cited at the opening of this article, for instance, was written by one of the sisterhood, Cizhu.</p>
+          <p>By observing how much her grandma’s sworn sisters enjoyed nüshu, Meiyue developed a special admiration for the practice and began to learn the script from her grandma. But Meiyue’s nüshu knowledge went unnoticed by the scholars in the 1980s when most attention was paid to her grandmother. And then she married and went to live in her husband’s village in the mid-1980s, which drove her out of her grandma’s nüshu spotlight.</p>
+          <p>Meiyue’s ties with nüshu were reinvigorated some ten years later. In early 2001 when she returned to her natal village for the Chinese New Year festival, she came across several teenage girls who developed an interest in nüshu. This was when the nüshu museum was under construction in their village, Puwei, where the first scholar-identified nüshu practitioner Gao had lived for over seventy years. When these young girls saw Meiyue, they grew excited, as if they had found the answer to their curiosity: “Sister, we would like to learn nüshu. Would you please teach us?”</p>
+          <p>These young girls’ curiosity about nüshu triggered Meiyue’s sense of mission to celebrate the nüshu heritage her grandma once represented. With the help of her brother, she immediately organized a nüshu class in Puwei, which was also her own natal village. For two years, she traveled from her affinal village to Puwei to give a nüshu lesson almost every week. With Meiyue’s contribution to transmitting nüshu knowledge, in 2003, at age forty, she was appointed a “nüshu transmitter,” alongside He Yanxin, He Jinghua, and Yang Huanyi, who were in their sixties and nineties.</p>
+          <p>Being a nüshu transmitter comes with rights and obligations. The transmitter is entitled to a monthly stipend, which went from 20 RMB dollars in 2003 to 100 dollars in 2010. In return, she is obliged to create nüshu at the government’s request and provide, free of charge, reproduction copies of all her nüshu works at the pleasure of the local authorities. But for Meiyue, “nüshu transmitter” is more than an official title; it is also a point of family pride. To honor her grandma, she expects herself to be versed not only in singing and writing but also in versifying, especially with regard to biographical nüshu – after all, nüshu is a genre for lamenting one’s misery. To undertake this task, she observed the life experiences of people around her. In 2004 Meiyue completed her first biographical lament for a woman called Fang.</p>
+          <p>Fang gave birth to her first baby three years after she had married. To build a better future, she and her husband took their newborn to Guangdong to earn a living as “floating labor,” a rite of passage for youths in contemporary rural China. But sadly, this new family soon fell apart. The husband died in a car accident eighteen days before their second child was born, shown in Meiyue’s nüshu about Fang:</p>
+          <p class="verse">In spring, a warming season,<br>
+            The swallows leave the nest and fly south …<br>
+            In winter, the season of cold, snow, and frost,<br>
+            All the leaves fall because of the chill, …<br>
+            And you returned to the nether world,<br>
+            Leaving your wife and daughters behind.</p>
+          <p>Meiyue felt driven to write a nüshu about Fang not just because of Fang’s own misfortune but also because of the miseries faced by Fang’s mother-in-law, a widow. This widow lost her husband when her son was only three years old. She was in poor health and depended on her little son who went begging for food to maintain the family’s subsistence. And just when they finally seemed about to enjoy a better life, she lost her son:</p>
+          <p class="verse">All my family were pushed from me …, and<br>
+            All my complaints can never be fully expressed …<br>
+            I don’t blame Heaven or Earth;<br>
+            I can only blame my destiny for not being lucky enough …<br>
+            I called to Heaven but Heaven didn’t respond;<br>
+            I called on Earth and Earth didn’t answer.<br>
+            It’s all because I didn’t cultivate a good fate in past lifetimes, and so …<br>
+            This old white head sees off the young black one.</p>
+          <p>When I collected this lament from Meiyue in 2004, I was also introduced to Fang. And from my interview with her I learned that some crucial incidents were left out of Meiyue’s nüshu. I then encouraged Meiyue to further develop the storyline of this piece. But she never did. Whenever I visited her in subsequent years and asked about her progress on it, she always said to me, “I’m too busy to work on it.” It was not until 2009 that she confessed:</p>
+          <p class="quote">I no longer write nüshu lament … I used to be an optimistic person. But when I wrote nüshu, I had to express sorrow and melancholy. Pouring my emotions into it left me in a state of misery. So I asked myself, “Why write about this? It only causes more pain.”</p>
+          <p>Meiyue’s answer was puzzling, considering that her grandma Gao had not shied away from writing laments on others’ behalf, and we had never heard her say that writing nüshu made her feel more bitter. Meiyue then explained that:</p>
+          <p class="quote">Grandma’s heart had gone through all that suffering in the first place. She had two daughters and they all died before her – experiences like that were certainly depressing. It occurred when the Japanese army invaded Yongming [i.e., Jiangyong]. My aunts had already fled, but then they returned home for and got caught.</p>
+          <p>Meiyue did not elaborate, but according to local villagers’ reports, those women who got caught by Japanese soldiers were often raped before being killed. For Gao, this was truly an unbearable tragedy. And perhaps, because she had suffered such severe hardship, she had developed certain “antibodies,” thus making her immune to any further emotional attack. But Meiyue was different. She was like a fresh recruit with no defense mechanism, and as such she found herself caught up in nüshu’s web of misfortune from which there was no way out.</p>
+          <p>“No way out” means not only the absence of an outlet for negative emotions but also a lack of feedback from the subject that would have made Meiyue feel worthy to undertake this difficult emotion-charged versifying task. She expanded on this: In 2004 when you asked me to … write more about Fang, I did try. I went to interview Fang further, as you scholars did. But she responded, “What’s the use? It won’t change anything” … After I had pursued it several times, she finally revealed her true concern, “Spreading my life story around won’t do any good for my reputation.”</p>
+          <p>Fang’s answer got Meiyue thinking: what does writing one’s suffering in nüshu mean to the subject in contemporary society?</p>
+          <p>Of course, Meiyue understands that as a nüshu transmitter on the government payroll she is obliged to write and compose, and she readily provides her works to her superiors. After all, to sustain nüshu as a living heritage, composing new texts, rather than merely reciting old ones, is key. As a compromise, she now chooses to work on pleasant or aphoristic texts, such as “Wish you good luck and propitiousness” (jixiang ruyi). At the very least she wishes to versify on something that will not engage too much of her emotions. The following nüshu is one she wrote on a fan for sale in the nüshu museum, where she has also worked as a full-time guide since 2004:</p>
+          <p class="verse">This is a novel, exceptional, and unique script,<br>
+            A script of women, composed for and read by women.<br>
+            It enables women to express their sentiments;<br>
+            It carries women’s history of thousands of years.<br>
+            Who says that women are inferior to men?<br>
+            Women hold up half of the sky.<br>
+            Women of Xinhua are talented and learned;<br>
+            They have written nüshu that will be transmitted all over the world.</p>
+          <p>Despite the fact that su kelian is nüshu’s traditional generic affect, Meiyue as an official nüshu transmitter has no intention of being trapped by the emotional burdens of nüshu’s lamenting nature.</p>
+          <h3>Conclusion</h3>
+          <p>“Writing a piece to lament my misery” is a stock phrase often heard in nüshu and nüge. Nüshu together with nüge in fact show us a lot about common miseries of women’s lives, whether they have lost their family (especially their male relations – fathers, husbands, or sons), lack natal backup (i.e., having no brothers), or must deal with unsupportive affinal kin (especially mothers-in-law), unfilial sons, daughters, or daughters-in-law. These miseries might result from irresistible macro-socio-political chaos, such as warfare and its corollary, conscription, or from women’s structural vulnerability within the Chinese patriarchal agrarian context, where they lacked resources, knowledge, or skills to sustain themselves, or were deemed an “untitled object” to be claimed when outside their affinal and natal domains. Perhaps their suffering was simply a matter of destiny, of not having cultivated enough merit in their previous lives. Whatever the situation, the misery they faced was a lived reality that could never be undone. Then what was the point of lamentation?</p>
+          <p>Lamentation obviously had considerable power, so much so that an entire genre, nüshu, developed primarily to express it, to su kelian. On the psychological level, it helped “liberate one’s heart,” as Meiyue eloquently put it when she tried to understand the nüshu practice of her grandma’s Seven Sisters in retrospect.</p>
+          <p class="quote">When we encounter certain misfortunes, if we didn’t have nüshu to write them down, we would become sadder and sadder. With nüshu, we don’t have to dwell on the sadness. Whenever we need to remember what we’ve gone through, we just read the nüshu and get the feeling of it back from that. Our mind is thereby set free.</p>
+          <p>In other words, nüshu helped them discharge negative emotions and restore psychological balance; it also helped them preserve the memory without being burdened by it.</p>
+          <p>On the social level, su kelian as performance served two purposes. On the one hand, it opened up a communication platform for the protagonist and others, mostly women but not necessarily limited to them, of the nüshu/nüge’s circulation community. This helped empower the miserable protagonist by building connections between her and her fellow villagers. That connectedness was a form of moral support that diluted the lamenter’s sense of helplessness and solitude; furthermore, it recognized her fortitude and perseverance in facing life’s ordeals, which in turn motivated her to stand strong. Perhaps that is why some women would come to Nianhua and ask her to write biographical nüshu on their behalf. On the other hand, su kelian functioned as a social forum where one expressed criticisms on certain subjects (e.g., Bamboo’s unfilial son and daughter-in-law), commented on certain events, and called for justice (e.g., Nianhua’s cry “What place can I call home?”).</p>
+          <p>As a communication platform and social forum, nüshu together with nüge gave voice to rural women’s silenced existence in traditional Jiangyong. And nüshu scholars’ main responsibility is to channel these women’s muted voices to the outside world at both historiographical and epistemological levels. But Nianhua’s example shows another side of the issue. The problem is that any academic research (or news coverage) inevitably results in publication; it may thus assume the authority that used to rest in the nüshu practitioners’ hands. This may put them in an even more vulnerable situation. In the past, as Bamboo’s case shows, when a critique was issued about a certain target, the nüshu/nüge performer enjoyed the autonomy to decide whether to sing or how to rephrase her verses during performance so as to avoid unnecessary confrontations. But as the traditional circulation mode has been replaced by publication networks – in some sense an “imagined community” for the nüshu practitioner – the nüshu writer’s direct and immediate link with her audience is lost. Losing control of who receives her nüshu and how means that the nüshu writer has to think twice when she shapes a criticism. In this sense nüshu’s function as a communication platform collapses, and so does the nüshu writer’s power to critique, comment, and assert claims for justice.</p>
+          <p>While Nianhua’s example highlights the paradox of academic research, Meiyue’s illustrates the dilemma of being an institutional nüshu transmitter. Meiyue writes not out of her spontaneous revelation of heartfelt sentiments, nor upon others’ request, but to fulfill her job description. In the process of writing su kelian, she immersed herself in others’ misery, and as she developed empathy with her subjects and translated that understanding into verse, she found herself devoured by the sentiments of misery. Even more discouraging, her endeavor was not appreciated by the subject of her text. This was partly because her subject, Fang, could neither read nor sing the nüshu/nüge, and partly because Fang was uncomfortable with the “exotic gaze” cast by readers of the “imagined community” created through the enterprise of publication.</p>
+          <p>In contrast to Meiyue’s practice in the modern setting, her nüshu predecessors, such as Nianhua, Gao, Cizhu, or Canxian, might have been emotional or even have shed tears when writing on commission or upon request, but they felt comforted in the knowledge that their subject could always get relief from the nüshu they wrote. “Emotion” for these scribes was not a psychological burden but an act of altruism that had the merit of benefiting the vulnerable. If the scribe could relate the subject’s misery to her own experience, writing for others was even curative, for that writing was like writing for oneself, helping to discharge pent-up sadness. This emotional transference could also take place among the audience when nüshu was performed. In this way, the nüshu scribe, subject, and audience all together constituted a “community of sentiment” (Appadurai) wherein they shared one another’s lifeworlds and found consolation in one another’s empathetic understanding. And this is how su kelian developed into nüshu’s generic affect.</p>
+          <p>Nüshu research has certainly filled what used to be a “blank page” in Chinese history: it has uncovered women’s hidden and unheard voices, and recovered and valued their subjectivity. But ironically, its corollary – publication – has also threatened to overwrite women’s authority. Similarly, the institutionalization of transmission was originally aimed at preserving this endangered heritage, but if preservation comes at the cost of imposing emotional burdens or psychological discomfort on the subjects or agents of these works, is this effort still meaningful and worthwhile?</p>
+          <p>At this crossroads between tradition and modernity, between the old community of sentiment and the imagined community of publication, which way should nüshu go? The story of this tradition, surviving to give voice precisely because it was ignored, has arrived at a point where it is now also dispossessed from its community of practice. Is it time for nüshu to pass into history? Or should we preserve it as an icon of rural women’s insistence that their lives matter, whatever the cost?</p>
+          <p class="credits">
+      </article>
+      <div class="bar bot"><button class="tg">Toggle Color</button><span></span></div>
+    </section>
+
+    <!-- ===== TRIBE PAGE (one page reused for every tribe; text filled by script.js) ===== -->
+    <section id="detail" class="page red">
+      <div class="dbar fadable">
+        <a data-go="gal" style="left: 1.8%">Explore</a><span id="dArea" style="left: 10.4%">(area code)</span
+        ><span id="dName" style="left: 50%; transform: translateX(-50%)">(tribe name)</span
+        ><span id="dClock" style="left: 84%; transform: translateX(-50%)">(current time and seconds)</span
+        ><a data-go="nushu" style="right: 5.9%">Nüshu</a><a data-go="index" style="right: 1.6%">Index</a>
+      </div>
+      <div id="dwrap">
+        <div id="fadeLayer" class="fadable">
+          <div class="ph pv" id="b1" style="left: 60%; top: 17vh; width: 20%; height: 14vh"></div>
+          <div class="ph pv" id="b2" style="left: 17%; top: 24vh; width: 15%; height: 13vh"></div>
+          <div class="ph pv" id="b3" style="left: 64%; top: 54vh; width: 11.5%; height: 12.9vh"></div>
+          <div class="dot" data-b="b1" style="left: 82.5%; top: 22vh"></div>
+          <div class="dot" data-b="b2" style="left: 12.5%; top: 29vh"></div>
+          <div class="dot" data-b="b3" style="left: 78%; top: 58vh"></div>
+          <div class="t" id="dInfo" style="left: 10.4%; top: 42px; max-width: 24%"></div>
+          <div class="t" id="dBlurb" style="left: 30.5%; top: 85vh; width: 39%; text-align: center"></div>
+          <div class="ph lo" id="i1" style="left: 10%; top: 108vh; width: 80%; height: 80vh"></div>
+        </div>
+        <canvas id="wave"></canvas>
+        <div id="big">&#x1B1DC;</div>
+        <button class="sdot" id="sdot" aria-label="play or stop sound"></button>
+      </div>
+      <div class="bar bot fadable"><button class="tg">Toggle Color</button><span></span></div>
+      <div id="stopHint">
+        click to stop.
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
