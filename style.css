@@ -751,3 +751,40 @@ body {
 #detail.focus #fadeLayer #i1 {
   pointer-events: none;
 }
+/* ======================================================================
+   13. GLOWING DOTS — every clickable dot (the 3 preview dots and the sound dot)
+   pulses with a soft glow; the glow stops while the dot is hovered
+   ====================================================================== */
+.dot {
+  --glow: var(--c4);
+}
+.sdot {
+  --glow: var(--c3);
+}
+@keyframes dotGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 4px 1px color-mix(in srgb, var(--glow) 70%, transparent),
+      0 0 10px 2px color-mix(in srgb, var(--glow) 35%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 8px 3px color-mix(in srgb, var(--glow) 90%, transparent),
+      0 0 22px 8px color-mix(in srgb, var(--glow) 50%, transparent);
+  }
+}
+.dot,
+.sdot {
+  animation: dotGlow 2s ease-in-out infinite;
+}
+.dot:hover,
+.sdot:hover {
+  animation: none;
+  box-shadow: none;
+}
+/* no glow while the sound page is focused (dots are hidden / inactive) */
+#detail.focus .dot {
+  animation: none;
+  box-shadow: none;
+}
